@@ -5,9 +5,9 @@ In this page you can learn how to configure, compile and install PLUMED.
 For those of you who are impatient, the following might do the job:
 
 ```bash
-./configure --prefix=/usr/local
+./configure --prefix="$HOME/opt"
 make -j 4
-make doc # this is optional and requires proper doxygen version installed
+make doc # optional
 make install
 ```
 
@@ -261,7 +261,7 @@ variable. This is a bit misleading but is required to keep the configuration
 files compatible with PLUMED 2.0.
 - `LIBS` : these are the libraries needed when patching an MD code; typically only "-ldl" (needed to have functions for dynamic loading).
 - `CPPFLAGS` : add here definition needed to enable specific optional functions;
-e.g. use `-D__PLUMED_HAS_GSL` to enable the gsl library
+such as the feature macros printed by the configured compiler flags
 - `SOEXT` : this gives the extension for shared libraries in your system, typically
 "so" on UNIX, "dylib" on mac; If your system does not support dynamic libraries or, for some other reason, you would like a static executable you can
 just set this variable to a blank ("SOEXT=").
@@ -489,24 +489,26 @@ make
 make install
 ```
 
-As of PLUMED 2.5 you cannot anymore change the location during install.
-If you didn't specify the `--prefix` option during configure PLUMED will be installed in `/usr/local`.
-The install command should be executed with root permissions (e.g. "sudo make install")
-if you want to install PLUMED on a system directory.
+Choose the final prefix when you run `./configure`. The default prefix is
+`/usr/local`. In PLUMED 2.11 and later, `make` prepares the files that
+`make install` publishes. For a system prefix, run the build as your normal
+user and then run `sudo make install`. If you change sources or build options,
+run `make` again before installing. To include locally generated manuals,
+run `make doc` before `make install`.
 
-Notice that upon installation PLUMED might need to relink a library.
-This was always true until version 2.1, but in version 2.2 libraries should
-only be relinked if one changes the install prefix during when typing `make install`.
-If root user does not have access to compilers, "sudo -E make install" might solve
-the issue.
+Packagers can collect the files under a staging root with
+`make install DESTDIR=/absolute/staging/path`. The embedded paths still point
+to the configured final prefix.
 
-Upon install, the executable is copied to `$prefix/bin`, libraries to `$prefix/lib`,
-include files to `$prefix/include`, and
-documentation to `$prefix/shared/doc/plumed`. Additionally, a directory
-`$prefix/lib/plumed` is created containing several other files, including
-patch files, object files (for static patches), etc.
-Notice also that these path can be further customized using standard autoconf
-directories (e.g. `./configure --bindir=/usr/bin64`).
+The default layout places the executable in `$prefix/bin`, libraries in
+`$prefix/lib`, headers in `$prefix/include`, and the manuals in
+`$prefix/share/doc/plumed`. Patches, scripts and the environment modulefile
+are under `$prefix/lib/plumed`. Set custom directories with configure options
+such as `--bindir` or `--libdir`.
+
+For modules built separately from the kernel, see the
+[extension build guide](https://github.com/plumed/plumed2/blob/master/extensions/README.md).
+Separate native extension builds require Python 3.8 or later.
 
 One should then set the environment properly. We suggest to do it using
 the module framework (http://modules.sourceforge.net). An ad hoc generated
