@@ -1,3 +1,9 @@
-<p>The easiest way to setup the environment is to use <a onclick='showData("modules-3","localmoddiv")'>the module framework</a>. If you have installed plumed into a system directory such
-as <code>/usr/local</code> then the environment should already be setup correctly.</p>
-<div style="width: 100%; float:left" id="localmoddiv"></div>
+<h2>Using the installed executable</h2>
+<p>If you configured with <code>--prefix="$HOME/opt"</code>, add the installed
+binary directory to your shell's <code>PATH</code> and check the version:</p>
+<pre class="fragment">export PATH="$HOME/opt/bin:$PATH"
+plumed info --long-version</pre>
+<p>Use the path reported by the installer if you chose a different directory.
+If you manage several builds with Environment Modules,
+<button type="button" onclick='showData("modules-3","localmoddiv")'>show modulefile instructions</button>.</p>
+<div id="localmoddiv"></div>

@@ -1,6 +1,14 @@
-<h1> Building PLUMED on a local machine </h1>
+<h1>Building PLUMED on a local machine</h1>
+<p>Download a source archive from the <a href="https://github.com/plumed/plumed2/releases">PLUMED releases</a>,
+unpack it and enter the extracted directory. You need <code>make</code> and a C++17 compiler
+for PLUMED 2.10 or later. Check the release's documentation for any additional dependencies.</p>
+
 <h2>Configuring PLUMED</h2>
+<p>Configure PLUMED to install into a directory you can write to:</p>
+@configure("./configure --prefix="$HOME/opt"" localinp1)@
 
-<p>The first step in building PLUMED is to configure the makefiles based on the setup of your computer. You can do this by issuing the following command:</p>
-
-@configure("./configure" localinp1)@
+<p>This command builds the modules enabled by default. Check which modules the
+lesson or calculation requires before building. Use <code>--enable-modules=all</code>
+to consider optional modules, and review the configure summary for any missing
+dependencies. For individual module selection, see <code>./configure --help</code>
+in the source tree you downloaded.</p>

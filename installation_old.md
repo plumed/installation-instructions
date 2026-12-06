@@ -2,13 +2,15 @@
 
 In this page you can learn how to configure, compile and install PLUMED.
 
-For those of you who are impatient, the following might do the job:
+Download a [PLUMED source release](https://github.com/plumed/plumed2/releases),
+unpack it and enter the extracted directory. For a personal installation, run:
 
 ```bash
 ./configure --prefix="$HOME/opt"
 make -j 4
-make doc # optional
 make install
+export PATH="$HOME/opt/bin:$PATH"
+plumed info --long-version
 ```
 
 Notice that `make install` is not strictly necessary  as plumed can be used from the compilation
@@ -46,8 +48,7 @@ Some compilers do not declare full support, but implement anyway a number of C++
 sufficient to compile PLUMED.
 In case you see a warning about C++17 support during `./configure`
 please make sure that PLUMED compiles correctly and, if possible, execute the regtests
-(using `make regtest`). Notice that we regularly test a number of compilers on travis-ci,
-and at least those compilers are guaranteed to be able to compile PLUMED correctly.
+(using `make check`). See the [CI workflows](https://github.com/plumed/plumed2/actions) for tested compiler configurations.
 
 ## Configuring PLUMED
 
@@ -212,7 +213,7 @@ to automatically hard code the path defined in `LIBRARY_PATH`:
 
 In this way, the search path used at link time (`LIBRARY_PATH`) and the one saved in the `libplumed.so`
 library will be consistent by construction.
-In a typical environment configured using module framework (http://modules.sourceforge.net),
+In a typical environment configured using module framework (https://modules.readthedocs.io/),
 `LIBRARY_PATH` will be a variable containing the path to all the modules loaded at compilation
 time.
 
@@ -345,12 +346,13 @@ Once the environment variables are set, we can configure PLUMED with the `--enab
 ## Additional Modules
 
 PLUMED includes some additional modules that by default are not compiled, but can be enabled during configuration.
-You can use the option `--enable-modules` to activate some of them, e.g.
+For example, PLUMED 2.11 can add VES to the default selection with:
 
 ```bash
-./configure --enable-modules=module1name+module2name
+./configure --enable-modules=+ves
 ```
 
+Check `./configure --help` in your source tree for release-specific syntax.
 For more information on modules see [the modules page](https://www.plumed.org/doc-master/user-doc/html/modules/).
 
 ## Compiling PLUMED
@@ -364,7 +366,7 @@ make -j 4
 This will compile the entire code and produce a number of files
 in the 'src/lib' directory, including the executable 
 'src/lib/plumed'. When shared libraries are enabled,
-a shared libraries called 'src/lib/libKernel.so' should also be present.
+the shared kernel library 'src/lib/libplumedKernel.so' should also be present.
 Notice that the extension could be '.dylib' on a Mac.
 
 In case you want to run PLUMED *without installing it* (i.e. from the compilation
@@ -483,8 +485,8 @@ or to recompile a different PLUMED version in the same place.
 
 To install PLUMED one should first decide the location:
 
-```plumed
-./configure --prefix=$HOME/opt
+```bash
+./configure --prefix="$HOME/opt"
 make
 make install
 ```
@@ -511,8 +513,8 @@ For modules built separately from the kernel, see the
 Separate native extension builds require Python 3.8 or later.
 
 One should then set the environment properly. We suggest to do it using
-the module framework (http://modules.sourceforge.net). An ad hoc generated
-module file for PLUMED can be found in `$prefix/lib/plumed/src/lib/modulefile`
+the module framework (https://modules.readthedocs.io/). An ad hoc generated
+module file for PLUMED can be found in `$prefix/lib/plumed/modulefile`
 Just edit it as you wish and put it in your modulefile directory.
 This will also allow you to install multiple PLUMED versions on your machine and to
 switch among them. If you do not want to use modules, you can 
@@ -694,52 +696,40 @@ usually the PLUMED module should load the compiler and MPI modules.
 
 ## Installing Python wrappers
 
-As of PLUMED 2.5 it is possible to use the PLUMED library through Python wrappers. Notice that this is not something for end users but rather for developers. The interface is very similar to the one used in MD codes linked with PLUMED.
+With Conda, install `py-plumed` in the same environment as PLUMED.
 
-There are two ways to install Python wrappers.
+### Installing the wrapper with a source build
 
-### Installing Python wrappers within PLUMED
+Use the Python environment that will run PLUMED. For PLUMED 2.10, install
+Cython and setuptools in that environment before configuring. For a personal
+installation:
 
-If `./configure` finds a `python` executable that also has the `cython` module available, Python wrappers will be installed within `/prefix/lib/plumed/python`. In order to access them, you should add this directory to the environment variable `PYTHONPATH`. Notice that if your python interpreter has a different name you might have to pass it to `./configure` with `PYTHON_BIN=python3.6`. The whole thing would then be:
+```bash
+./configure PYTHON_BIN=python3 --prefix="$HOME/opt"
+make -j 4
+make install
+export PYTHONPATH="$HOME/opt/lib/plumed/python${PYTHONPATH:+:$PYTHONPATH}"
+export PLUMED_KERNEL="$HOME/opt/lib/libplumedKernel.so"  # use .dylib on macOS
+python3 -c 'import plumed; plumed.Plumed()'
+```
 
-````
-./configure PYTHON_BIN=python3.6 --prefix=$HOME/opt
-make && make install
-export PYTHONPATH="$HOME/opt/lib/plumed/python:$PYTHONPATH"
-python3.6
->>> import plumed
-````
+If you selected a different installation directory, use the Python module
+directory reported by the installer.
 
-Notice that in this manner you will have to commit to a specific python version **before** installing PLUMED.
+### Installing the wrapper separately
 
-### Installing Python wrappers outside PLUMED
+In your Python environment, install the wrapper and set `PLUMED_KERNEL` to your
+installed PLUMED shared library:
 
-If you use multiple python versions, you might find it easier to install the Python wrappers separately from PLUMED. The simplest way is to do it with `pip`:
+```bash
+python -m pip install plumed
+export PLUMED_KERNEL="$HOME/opt/lib/libplumedKernel.so"  # Linux
+# On macOS, use $HOME/opt/lib/libplumedKernel.dylib
+python -c 'import plumed; plumed.Plumed()'
+```
 
-````
-pip3.6 install --user plumed
-````
-
-Here the `--user` flag allows you to install the packages on your home. Notice that you don't even need to download PLUMED in order to install the wrappers, but you will need PLUMED in order to use them. You can tell the wrappers where PLUMED is by setting the `PLUMED_KERNEL` environment variable:
-
-````
-export PLUMED_KERNEL=$HOME/opt/lib/libplumedKernel.so
-python3.6
->>> import plumed
-````
-
-Notice that by installing the wrappers in this manner you will download those that are packaged on [Pypi](https://pypi.org/project/plumed/).
-If you want to install using pip the development version of the wrappers you should download the PLUMED repository and use
-the following commands:
-
-````
-pip3.6 install --user cython # cython is required in this case
-cd plumed2/python
-make pip
-pip3.6 install --user .
-````
-
-If you want to install the development version it is recommended to use a virtualenv so that it will not interfere with the released packages.
+Use the actual shared library path if you chose a different installation
+directory.
 
 ## Other hints
 

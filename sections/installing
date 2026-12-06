@@ -1,13 +1,13 @@
 <h2>Installing PLUMED</h2>
-<p>Set the destination with <a onclick="openModal('prefix')">--prefix</a> when
+<p>Set the destination with <button type="button" class="configure-option" onclick="openModal('prefix')">--prefix</button> when
 running <code>./configure</code>. Run <code>make</code> as your normal user, then
 install into a prefix you can write to:</p>
-<pre class="fragment">&gt; make install</pre>
+<pre class="fragment">make install</pre>
 <p>For a system prefix use <code>sudo make install</code> after the successful
 build. In PLUMED 2.11 and later, installation of a prepared build copies
-files using system utilities. Run <code>make</code> again after source or
-build-option changes to refresh the prepared files. Run <code>make doc</code>
-before installation to include generated manuals.</p>
+files using system utilities. Run <code>make</code> again after source changes.
+To change build options, reconfigure and rebuild. Run <code>make doc</code>
+before installation if you want to include generated manuals.</p>
 <p>For packaging, use <code>make install DESTDIR=/absolute/staging/path</code>.
 This adds a staging root in front of the configured final installation paths.</p>
 <p>With the default directory layout, the executable is installed under

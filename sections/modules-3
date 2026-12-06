@@ -1,5 +1,5 @@
-<p>The easiest way to setup the environment is to use <a href="http://modules.sourceforge.net">the module framework</a>.
-A suitable module file for PLUMED can be found in <code>$(prefix)/lib/plumed/src/lib/modulefile</code> after installation is completed.
+<p>The easiest way to setup the environment is to use <a href="https://modules.readthedocs.io/">the module framework</a>.
+A suitable module file for PLUMED can be found in <code>$prefix/lib/plumed/modulefile</code> after installation is completed.
 You can edit this file or just put it into your modulefile directory directly. If you do so it is then straightforward to
 set up the environment. </p>
 <p> Notice that if you have installed more than one version of PLUMED on your machine you can use the module framework to easily

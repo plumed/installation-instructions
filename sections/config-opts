@@ -1,9 +1,8 @@
-<p>You can control the compilers and compiler flags that are used to build PLUMED by setting the environmental variables. For example, if you wanted to use
-the icpc and icc compilers you might use the command shown in the example below:</p>
+<h2>Customizing the configuration</h2>
+<p>Use <code>CXX</code> and <code>CC</code> to choose compilers. For example, to
+use GCC and request <code>-O3</code> for C++ compilation:</p>
+@configure("./configure CXX=g++ CC=gcc CXXFLAGS=-O3 --prefix="$HOME/opt"" copts1)@
 
-@configure("./configure CXX=icpc CC=icc CXXFLAGS=-O3 LDFLAGS=-L/opt/local/lib CPPFLAGS=-I/opt/local/include LIBS=-lmyxdrfile" copts1)@
-
-<p>You can enable and disable various features within PLUMED by using the --enable-FEATURE and --disable-FEATURE options during the configure step. We would
-recommend using a configure command with the following options enabled.</p>
-
-@configure("./configure LIBRARY_PATH=/path --enable-rpath --enable-modules=all --enable-mpi --enable-asmjit --enable-external-lapack --enable-molfile-plugins --prefix=/usr/local" copts2)@
+<p>Start with the defaults for your release, then request the features you need.
+Run <code>./configure --help</code> in your source tree and review the configure
+summary before compiling.</p>

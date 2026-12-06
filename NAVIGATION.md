@@ -10,13 +10,21 @@ If you just want to run the code on your local machine to do the exercises for t
 PLUMED from Conda. However, if you want to use PLUMED to do production calculations we would recommend compiling 
 it yourself. 
 
-For a source installation on Linux or macOS with a prefix you can write to, run:
+Download a [PLUMED source release](https://github.com/plumed/plumed2/releases),
+unpack it and enter the extracted directory. For a personal installation on
+Linux or macOS, run:
 
 ```bash
 ./configure --prefix="$HOME/opt"
 make -j 4
 make install
+export PATH="$HOME/opt/bin:$PATH"
+plumed info --long-version
 ```
+
+The example builds the default module selection. If your lesson requires an
+optional module, check the release’s configure options and dependencies before
+building. Use `--enable-modules=all` to consider optional modules.
 
 Choose the final destination with `--prefix` when you configure. In PLUMED 2.11
 and later, `make` prepares the native installation, including any selected

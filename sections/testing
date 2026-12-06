@@ -1,8 +1,9 @@
 <h2> Testing PLUMED </h2>
-<p>It is important to test PLUMED every time you install PLUMED, as Even though we regularly perform tests on
-<a href="https://github.com/plumed/plumed2/actions">GitHub actions</a>, it is possible that aggressive optimization or even architecture dependent features
-trigger bugs that do not show up on GitHub. To test the PLUMED executable that you have installed you should, therefore, type</p>
-<pre class="fragment">&gt; make installcheck </pre>
+<p>Use the regression suite to check your installed build. If you downloaded
+the source-only archive, also unpack the matching regression-test archive from
+the <a href="https://github.com/plumed/plumed2/releases">release page</a>
+alongside the source files before running:</p>
+<pre class="fragment">make installcheck</pre>
 <p>Running this command tells PLUMED to run all the tests in the test suite using the version of PLUMED that was just installed. If you would like to test
 PLUMED using some other PLUMED version then you can. The tests can be run using the PLUMED executable that is in your current path by using the commands: </p>
 <pre class="fragment">
@@ -13,5 +14,5 @@ PLUMED using some other PLUMED version then you can. The tests can be run using 
 <pre class="fragment">
 &gt; which plumed
 </pre>
-<p>When you do this you might get certain <a onclick='showData("testerrors","errdiv")'>innocous errors</a></p>
+<p>See <button type="button" onclick='showData("testerrors","errdiv")'>explanations of common test failures</button>.</p>
 <div style="width: 100%; float:left" id="errdiv"></div>
